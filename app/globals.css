@@ -1,26 +1,150 @@
+/* app/globals.css */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------- Design tokens ----------
+   Every value maps to a prototype CSS variable. Tailwind generates
+   utilities from these: bg-bg, text-ink, border-line, etc. */
+
+@theme {
+  /* Light mode (default) */
+  --color-bg: #edf1ed;
+  --color-surface: #f8faf7;
+  --color-ink: #15211c;
+  --color-muted: #56655d;
+  --color-line: #d0d9d1;
+
+  --color-accent: #0d5a43;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #dcebe3;
+
+  --color-mark: #b9770e;
+  --color-mark-soft: #f7e6c4;
+  --color-mark-ink: #5e3a05;
+
+  /* Ledger (dark panel) */
+  --color-panel: #0e3b2e;
+  --color-panel-ink: #e9f4ee;
+  --color-panel-muted: #a4c2b3;
+  --color-panel-line: rgba(233, 244, 238, 0.2);
+  --color-panel-num: #f3b940;
+  --color-panel-btn: #f3b940;
+  --color-panel-btn-ink: #2b1c02;
+  --color-panel-soft: rgba(233, 244, 238, 0.08);
+
+  /* Fonts — wired in layout.tsx via next/font */
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-ar: var(--font-naskh), serif;
+
+  /* Radii */
+  --radius-block: 14px;
+  --radius-panel: 16px;
+  --radius-field: 10px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ---------- Dark mode ----------
+   Two selectors so users can override the system preference later.
+   The `[data-theme="dark"]` selector is reserved for a future theme toggle. */
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --color-bg: #0d1511;
+    --color-surface: #141f1a;
+    --color-ink: #e4eee8;
+    --color-muted: #93a69b;
+    --color-line: #27362f;
+
+    --color-accent: #5ccaa0;
+    --color-accent-ink: #04231a;
+    --color-accent-soft: #1b3a2e;
+
+    --color-mark: #f0b73a;
+    --color-mark-soft: #3a2d10;
+    --color-mark-ink: #f6d68c;
+
+    --color-panel: #163a2c;
+    --color-panel-ink: #e9f4ee;
+    --color-panel-muted: #9dbcac;
+    --color-panel-num: #f3b940;
   }
 }
 
+:root[data-theme="dark"] {
+  --color-bg: #0d1511;
+  --color-surface: #141f1a;
+  --color-ink: #e4eee8;
+  --color-muted: #93a69b;
+  --color-line: #27362f;
+
+  --color-accent: #5ccaa0;
+  --color-accent-ink: #04231a;
+  --color-accent-soft: #1b3a2e;
+
+  --color-mark: #f0b73a;
+  --color-mark-soft: #3a2d10;
+  --color-mark-ink: #f6d68c;
+
+  --color-panel: #163a2c;
+  --color-panel-ink: #e9f4ee;
+  --color-panel-muted: #9dbcac;
+  --color-panel-num: #f3b940;
+}
+
+/* ---------- Base styles ---------- */
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+
+@media (max-width: 880px) {
+  body {
+    padding-bottom: 120px; /* room for phone dock */
+  }
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  margin: 0;
+  line-height: 1.15;
+}
+
+p { margin: 0; }
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+img { max-width: 100%; }
+
+/* ---------- Focus visibility ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--color-mark);
+  outline-offset: 2px;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }
