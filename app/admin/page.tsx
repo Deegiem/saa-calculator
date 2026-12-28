@@ -1,6 +1,7 @@
 // app/admin/page.tsx
 // Admin dashboard. Server Component. Auth check via isAdmin().
 // Reads stats + Eid config directly from KV (no HTTP round-trip).
+export const instant = false;
 
 import { redirect } from 'next/navigation';
 import Link from 'next/link';

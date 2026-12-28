@@ -66,6 +66,7 @@ export const metadata: Metadata = {
     "Shafi'i",
     'Hanbali',
   ],
+  metadataBase: new URL('https://saa-calculator-zriv.vercel.app'),
   authors: [{ name: "Sa'a" }],
   openGraph: {
     title: "Sa'a — Zakatul Fitr Calculator",

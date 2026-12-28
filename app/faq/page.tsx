@@ -1,5 +1,6 @@
 // app/faq/page.tsx
 // FAQ page. Reads sections from KV; falls back to defaults.
+export const instant = false;
 
 import type { Metadata } from 'next';
 import Link from 'next/link';
