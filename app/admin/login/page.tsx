@@ -8,6 +8,7 @@ import Link from 'next/link';
 export default function AdminLoginPage() {
   const router = useRouter();
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -24,7 +25,7 @@ export default function AdminLoginPage() {
       const data = await res.json();
       if (data.ok) {
         router.push('/admin');
-        router.refresh(); // re-run server components so the new cookie is used
+        router.refresh();
       } else {
         setError('Wrong password.');
       }
@@ -55,20 +56,63 @@ export default function AdminLoginPage() {
       <form onSubmit={onSubmit} className="flex flex-col gap-3">
         <label className="flex flex-col gap-1.5">
           <span className="text-[0.9rem] font-semibold">Password</span>
-          <input
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            className="h-11 w-full rounded-field border border-line bg-bg px-3 font-mono"
-          />
+          <div className="relative">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="h-11 w-full rounded-field border border-line bg-bg px-3 pr-12 font-mono"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-pressed={showPassword}
+              className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {showPassword ? (
+                // Eye with slash — "hide" icon
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                  <line x1="3" y1="3" x2="21" y2="21" />
+                </svg>
+              ) : (
+                // Eye — "show" icon
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              )}
+            </button>
+          </div>
         </label>
 
         {error && (
           <p
             role="alert"
-            className="rounded-field bg-mark-soft px-3 py-2 text-[0.9rem] text-mark-ink"
+            className="rounded-field bg-mark-soft px-3 py-2 text-[0.9rem] font-extralight tracking-tight text-mark-ink"
           >
             {error}
           </p>

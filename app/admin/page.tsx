@@ -55,7 +55,7 @@ export default async function AdminPage() {
           >
             <span aria-hidden="true">←</span> Calculator
           </Link>
-          <h1 className="mt-4 font-display text-[clamp(1.75rem,4vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
+          <h1 className="mt-4 font-display text-[clamp(1.9rem,4vw,2.6rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
             Dashboard
           </h1>
           <p className="mt-2 text-[1rem] leading-[1.55] text-muted">Usage, the Eid date, and the FAQ shown to visitors.</p>
