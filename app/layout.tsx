@@ -28,7 +28,7 @@ const bricolage = Bricolage_Grotesque({
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['200', '300', '400', '500', '600'],
   variable: '--font-inter',
   display: 'swap',
 });
@@ -109,11 +109,27 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${bricolage.variable} ${inter.variable} ${plexMono.variable} ${naskh.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var t = localStorage.getItem('theme');
+                  if (t === 'light' || t === 'dark') {
+                    document.documentElement.setAttribute('data-theme', t);
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
       <body>
         {children}
         <Analytics />
-
         <AdminShortcut />
       </body>
     </html>

@@ -1,6 +1,9 @@
 /* app/globals.css */
 @import "tailwindcss";
 
+@source "../components";
+@source "./";
+
 /* ---------- Design tokens ----------
    Every value maps to a prototype CSS variable. Tailwind generates
    utilities from these: bg-bg, text-ink, border-line, etc. */
@@ -26,8 +29,8 @@
   --color-panel-ink: #e9f4ee;
   --color-panel-muted: #a4c2b3;
   --color-panel-line: rgba(233, 244, 238, 0.2);
-  --color-panel-num: #f3b940;
-  --color-panel-btn: #f3b940;
+  --color-panel-num: #daa024;
+  --color-panel-btn: #daa024;
   --color-panel-btn-ink: #2b1c02;
   --color-panel-soft: rgba(233, 244, 238, 0.08);
 
@@ -40,7 +43,10 @@
   /* Radii */
   --radius-block: 14px;
   --radius-panel: 16px;
-  --radius-field: 10px;
+  --radius-field: 6px;
+
+  --spacing: 0.25rem;
+
 }
 
 /* ---------- Dark mode ----------
@@ -66,7 +72,7 @@
     --color-panel: #163a2c;
     --color-panel-ink: #e9f4ee;
     --color-panel-muted: #9dbcac;
-    --color-panel-num: #f3b940;
+    --color-panel-num: #daa024;
   }
 }
 
@@ -88,55 +94,67 @@
   --color-panel: #163a2c;
   --color-panel-ink: #e9f4ee;
   --color-panel-muted: #9dbcac;
-  --color-panel-num: #f3b940;
+  --color-panel-num: #daa024;
 }
+
 
 /* ---------- Base styles ---------- */
 
-html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
-}
+@layer base {
+  html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
 
-body {
-  margin: 0;
-  padding: 0;
-  background: var(--color-bg);
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 28px 56px;
-}
-
-@media (max-width: 880px) {
   body {
-    padding-bottom: 120px; /* room for phone dock */
+    margin: 0;
+    padding: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 56px;
+  }
+
+  @media (max-width: 880px) {
+    body {
+      padding-bottom: 120px;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  img {
+    max-width: 100%;
   }
 }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  text-wrap: balance;
-  margin: 0;
-  line-height: 1.15;
-}
-
-p { margin: 0; }
-
-button, input, select {
-  font: inherit;
-  color: inherit;
-}
-
-img { max-width: 100%; }
 
 /* ---------- Focus visibility ---------- */
 
 :focus-visible {
-  outline: 3px solid var(--color-mark);
+  outline: 2px solid var(--color-mark);
   outline-offset: 2px;
 }
 
