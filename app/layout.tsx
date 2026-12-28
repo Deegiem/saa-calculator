@@ -10,6 +10,7 @@ import {
   Noto_Naskh_Arabic,
 } from 'next/font/google';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
 
 // ---------- Fonts ----------
 // Each font exposes a CSS variable that globals.css references:
@@ -110,6 +111,8 @@ export default function RootLayout({
     >
       <body>
         {children}
+        <Analytics />
+
         <AdminShortcut />
       </body>
     </html>
