@@ -155,6 +155,73 @@ export function CalculatorShell({ eid }: Props) {
       </div>
 
       <PhoneDock main={dockMain} sub={dockSub} ledgerId="ledger" />
+      <details className="mt-10 rounded-block border border-line bg-surface p-5">
+        <summary className="cursor-pointer text-[0.95rem] font-semibold">
+          Sources and notes
+        </summary>
+        <div className="mt-3 text-[0.88rem] leading-[1.6] text-muted">
+          <p>
+            Sa&apos;a follows published rulings and estimates. It is a calculator, not a fatwa.
+            Confirm anything unclear with your local imam.
+          </p>
+          <ul className="mt-3 list-disc pl-5 space-y-1">
+            <li>
+              <a
+                href="https://islamqa.info/en/answers/49793"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline-offset-2 hover:underline"
+              >
+                IslamQA — how much is Zakat al-Fitr
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.legit.ng/nigeria/1701442-zakat-ul-fitr-2026-what-how-calculated-receives"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline-offset-2 hover:underline"
+              >
+                Legit.ng — one sa' is three dericas or 12 milk cups
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://muslimnews.com.ng/2023/04/20/understanding-zakatul-fitr/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline-offset-2 hover:underline"
+              >
+                Muslim News Nigeria — one sa' is four mudu
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.dar-alifta.org/en/fatwa/details/6389/calculating-half-a-sa-in-grams-for-zakat-al-fitr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline-offset-2 hover:underline"
+              >
+                Dar al-Ifta Egypt — half a sa' in grams (Hanafi)
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://islamqa.org/hanafi/askimam/2850/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline-offset-2 hover:underline"
+              >
+                Ask Imam — Hanafi half-sa' views
+              </a>
+            </li>
+          </ul>
+          <p className="mt-3">
+            Example prices are placeholders and are not market data. Always replace them
+            with today&apos;s price at your market.
+          </p>
+        </div>
+      </details>
     </div>
   );
 }

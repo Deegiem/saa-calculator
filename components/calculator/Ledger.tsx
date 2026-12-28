@@ -1,6 +1,7 @@
 // components/calculator/Ledger.tsx
 'use client';
 
+import { track } from '@/lib/tracking';
 import { useRef, useState } from 'react';
 import type { CalcResult, SaState } from '@/lib/types';
 import { MEAS, stapleById, SCHOOLS } from '@/lib/fiqh/constants';
@@ -122,6 +123,7 @@ export function Ledger({ state, result, setPayAs, onCopy, summary }: Props) {
             const ok = await downloadSummary(ledgerRef.current);
             if (ok) {
                 setCopyNote('Image downloaded.');
+                track('download');
             } else {
                 setCopyNote('Could not download image. Try the copy button instead.');
             }

@@ -1,7 +1,7 @@
 // app/layout.tsx
 // Root layout: fonts, metadata, HTML shell.
 // Server Component — no 'use client'.
-
+import { AdminShortcut } from '@/components/layout/AdminShortcut';
 import type { Metadata, Viewport } from 'next';
 import {
   Bricolage_Grotesque,
@@ -68,11 +68,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Sa'a" }],
   openGraph: {
     title: "Sa'a — Zakatul Fitr Calculator",
-    description:
-      'Work out the Zakatul Fitr your household owes, and see every step of the sum.',
+    description: '...',
     type: 'website',
     locale: 'en_NG',
     siteName: "Sa'a",
+    images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -108,7 +108,10 @@ export default function RootLayout({
       lang="en"
       className={`${bricolage.variable} ${inter.variable} ${plexMono.variable} ${naskh.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <AdminShortcut />
+      </body>
     </html>
   );
 }
