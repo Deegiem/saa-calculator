@@ -205,7 +205,7 @@ export function Ledger({ state, result, setPayAs, onCopy, summary }: Props) {
       </p>
 
       {usingExample && (
-        <p className="mt-2 rounded-field bg-mark-soft px-3.5 py-2.5 text-[0.84rem] leading-[1.5] text-mark-ink">
+        <p className="mt-9 rounded-field bg-mark-soft px-3.5 py-2.5 text-[0.84rem] leading-[1.5] text-mark-ink">
           The cash figure uses an example price. Enter today&apos;s price at your market for the real amount.
         </p>
       )}

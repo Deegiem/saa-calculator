@@ -29,7 +29,7 @@ export function HouseholdRows({ school, counts, includeOptional, onChangeCount, 
           return (
             <li key={row.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4">
               <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span className="font-medium">{row.label}</span>
+                <span className="font-semibold">{row.label}</span>
                 <span
                   className={
                     'inline-flex flex-none items-center rounded-full px-2 py-0.5 text-[0.72rem] font-medium ' +
@@ -46,7 +46,7 @@ export function HouseholdRows({ school, counts, includeOptional, onChangeCount, 
                   label={row.label}
                 />
               </div>
-              <p className="max-w-[56ch] text-[0.86rem] leading-[1.5] text-muted">{r.note}</p>
+              <p className="max-w-[56ch] text-[0.86rem] leading-normal tracking-tight text-muted">{r.note}</p>
             </li>
           );
         })}

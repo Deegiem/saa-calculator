@@ -12,12 +12,12 @@ export function EnoughToggle({ enough, onChange }: Props) {
   return (
     <section
       aria-labelledby="h-enough"
-      className="rounded-block border border-line bg-surface p-5 md:p-[22px]"
+      className="flex flex-col gap-3 rounded-block border border-line bg-surface p-5 md:p-[22px]"
     >
-      <h2 id="h-enough" className="text-[1.2rem] font-bold">
+      <h2 id="h-enough" className="text-[1.6rem] font-bold">
         Do you have enough for Eid?
       </h2>
-      <p className="mb-3.5 text-[0.92rem] text-muted">
+      <p className="text-[0.92rem] leading-5 tracking-tight text-muted">
         Zakatul Fitr is due from a Muslim who has more food than their household
         needs for the day and night of Eid.
       </p>
@@ -37,7 +37,7 @@ export function EnoughToggle({ enough, onChange }: Props) {
       {!enough && (
         <p
           role="status"
-          className="mt-3.5 rounded-field bg-mark-soft px-3.5 py-3 text-[0.92rem] text-mark-ink"
+          className="rounded-field font-extralight bg-mark-soft px-3.5 py-3 text-[0.92rem] text-mark-ink"
         >
           Based on this, Zakatul Fitr is not obligatory on you. The sums below
           show what it would be if you choose to give anyway. If you are unsure,

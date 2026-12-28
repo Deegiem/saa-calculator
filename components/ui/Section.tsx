@@ -27,12 +27,12 @@ export function Section({
     >
       <h2
         id={`h-${id}`}
-        className="font-display text-[1.25rem] font-semibold leading-snug tracking-[-0.01em]"
+        className="font-display text-[1.8rem] font-semibold leading-snug tracking-[-0.01em]"
       >
         {title}
       </h2>
-      {lead && <p className="mt-1.5 max-w-[60ch] text-[0.95rem] leading-[1.6] text-muted">{lead}</p>}
-      <div className="mt-5">{children}</div>
+      {lead && <p className="mt-1.5 max-w-[60ch] text-[0.99rem] leading-6 tracking-tight text-muted">{lead}</p>}
+      <div className="mt-5 flex flex-col gap-3">{children}</div>
     </section>
   );
 }
@@ -64,7 +64,7 @@ export function Field({
         </span>
       )}
       {children}
-      {hint && <p className="mt-1.5 text-[0.84rem] leading-[1.5] text-muted">{hint}</p>}
+      {hint && <p className="mt-1.5 text-[0.84rem] leading-5 text-muted">{hint}</p>}
     </div>
   );
 }

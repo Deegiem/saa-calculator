@@ -106,42 +106,45 @@ export function CalculatorShell({ eid }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-[1120px] pb-28 lg:pb-12">
+    <>
       <Header whenText={staticWhenText(state.eid) + (daysLeft !== null ? ` · ${daysLeft} days to go` : '')} />
+      <div className="mx-auto max-w-280 pb-28 lg:pb-12">
 
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-12">
-        {/* Inputs: one column. Each step is a Section, separated by a hairline. */}
-        <div className="flex min-w-0 flex-col gap-8">
-          <SchoolPicker school={state.school} onChange={setSchool} />
-          <EnoughToggle enough={state.enough} onChange={setEnough} />
-          <HouseholdRows
-            school={state.school}
-            counts={state.counts}
-            includeOptional={state.includeOptional}
-            onChangeCount={setCount}
-            onChangeIncludeOptional={setIncludeOptional}
-          />
-          <GiveSection
-            state={state}
-            setStaple={setStaple}
-            setMeasure={setMeasure}
-            setSaWeight={setSaWeight}
-            setHanafiKg={setHanafiKg}
-            setPriceUnit={setPriceUnit}
-            setPrice={setPrice}
-            setWheatPrice={setWheatPrice}
-          />
-          <TimingSection school={state.school} eid={state.eid} onChangeEid={setEid} />
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-12">
+          {/* Inputs: one column. Each step is a Section, separated by a hairline. */}
+          <div className="flex min-w-0 flex-col gap-8">
+            <SchoolPicker school={state.school} onChange={setSchool} />
+            <EnoughToggle enough={state.enough} onChange={setEnough} />
+            <HouseholdRows
+              school={state.school}
+              counts={state.counts}
+              includeOptional={state.includeOptional}
+              onChangeCount={setCount}
+              onChangeIncludeOptional={setIncludeOptional}
+            />
+            <GiveSection
+              state={state}
+              setStaple={setStaple}
+              setMeasure={setMeasure}
+              setSaWeight={setSaWeight}
+              setHanafiKg={setHanafiKg}
+              setPriceUnit={setPriceUnit}
+              setPrice={setPrice}
+              setWheatPrice={setWheatPrice}
+            />
+            <TimingSection school={state.school} eid={state.eid} onChangeEid={setEid} />
+          </div>
+
+          {/* The answer stays in view beside the inputs on wide screens. */}
+          <div className="min-w-0 lg:sticky lg:top-6">
+            <Ledger state={state} result={result} setPayAs={setPayAs} onCopy={handleCopy} summary={summary} />
+          </div>
         </div>
 
-        {/* The answer stays in view beside the inputs on wide screens. */}
-        <div className="min-w-0 lg:sticky lg:top-6">
-          <Ledger state={state} result={result} setPayAs={setPayAs} onCopy={handleCopy} summary={summary} />
-        </div>
+        <SourcesNote />
+        <PhoneDock main={dockMain} sub={dockSub} ledgerId="ledger" />
       </div>
+    </>
 
-      <SourcesNote />
-      <PhoneDock main={dockMain} sub={dockSub} ledgerId="ledger" />
-    </div>
   );
 }
