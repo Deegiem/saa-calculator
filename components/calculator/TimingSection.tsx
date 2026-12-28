@@ -2,6 +2,7 @@
 'use client';
 
 import { EID_DATE_OPTIONS } from '@/lib/fiqh/constants';
+import { Section, Field, controlClass } from '@/components/ui/Section';
 import type { SchoolId } from '@/lib/types';
 
 interface Props {
@@ -23,14 +24,12 @@ function fmtShort(d: Date): string {
   return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
-function fmtLong(d: Date): string {
-  return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-}
-
 interface TimeRow {
   date: string;
   what: string;
   note: string;
+  best?: boolean;
+  late?: boolean;
 }
 
 function buildRows(school: SchoolId, eidIso: string): TimeRow[] {
@@ -49,20 +48,13 @@ function buildRows(school: SchoolId, eidIso: string): TimeRow[] {
       what: 'Hand it to your mosque or collector by this day',
       note: 'So it can reach families before Eid. Ibn Umar sent his to the collector two or three days early.',
     },
-    {
-      date: early[0],
-      what: 'Earliest you may pay',
-      note: early[1],
-    },
-    {
-      date: `${fmtShort(eid)}, morning`,
-      what: 'Best time',
-      note: 'On Eid day, before the Eid prayer.',
-    },
+    { date: early[0], what: 'Earliest you may pay', note: early[1] },
+    { date: `${fmtShort(eid)}, morning`, what: 'Best time', note: 'On Eid day, before the Eid prayer.', best: true },
     {
       date: 'After the prayer',
       what: 'Too late for Zakatul Fitr',
       note: 'It counts only as ordinary charity. If you missed it, pay it as soon as you can.',
+      late: true,
     },
   ];
 }
@@ -72,22 +64,9 @@ export function TimingSection({ school, eid, onChangeEid }: Props) {
   const rows = buildRows(school, eid);
 
   return (
-    <section
-      aria-labelledby="h-when"
-      className="rounded-block border border-line bg-surface p-5 md:p-[22px]"
-    >
-      <h2 id="h-when" className="text-[1.2rem] font-bold">
-        When to pay
-      </h2>
-      <p className="mb-3.5 text-[0.92rem] text-muted">
-        Pick the day Eid is announced. It depends on the moon sighting.
-      </p>
-
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-x-4 gap-y-3.5">
-        <div className="flex min-w-0 flex-col">
-          <label className="mb-1.5 block text-[0.9rem] font-semibold" htmlFor="eidPick">
-            Eid day
-          </label>
+    <Section id="when" title="When to pay" lead="Pick the day Eid is announced. It depends on the moon sighting.">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field htmlFor="eidPick" label="Eid day">
           <select
             id="eidPick"
             value={isCustom ? 'custom' : eid}
@@ -95,7 +74,7 @@ export function TimingSection({ school, eid, onChangeEid }: Props) {
               if (e.target.value === 'custom') return;
               onChangeEid(e.target.value);
             }}
-            className="h-11 w-full rounded-field border border-line bg-bg px-3"
+            className={controlClass}
           >
             {EID_DATE_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -104,46 +83,48 @@ export function TimingSection({ school, eid, onChangeEid }: Props) {
             ))}
             <option value="custom">Another date</option>
           </select>
-        </div>
+        </Field>
 
         {isCustom && (
-          <div className="flex min-w-0 flex-col">
-            <label className="mb-1.5 block text-[0.9rem] font-semibold" htmlFor="eidCustom">
-              Date of Eid
-            </label>
+          <Field htmlFor="eidCustom" label="Date of Eid">
             <input
               id="eidCustom"
               type="date"
               value={eid}
               onChange={(e) => {
-                if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) {
-                  onChangeEid(e.target.value);
-                }
+                if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) onChangeEid(e.target.value);
               }}
-              className="h-11 w-full rounded-field border border-line bg-bg px-3"
+              className={controlClass}
             />
-          </div>
+          </Field>
         )}
       </div>
 
-      <div className="mt-1.5 flex flex-col">
+      <ol className="mt-6 divide-y divide-line border-y border-line">
         {rows.map((r, i) => (
-          <div
+          <li
             key={i}
-            className="grid grid-cols-[minmax(0,150px)_minmax(0,1fr)] gap-x-4 gap-y-1 border-t border-line py-3 first:border-t-0 max-[480px]:grid-cols-1"
+            className={`grid grid-cols-[9.5rem_minmax(0,1fr)] gap-x-5 gap-y-1 py-4 max-sm:grid-cols-1 ${r.late ? 'text-muted' : ''}`}
           >
-            <div className="font-mono text-[0.86rem] font-medium">{r.date}</div>
-            <div className="text-[0.9rem]">
-              {r.what}
-              <small className="block text-[0.82rem] text-muted">{r.note}</small>
+            <div className={`text-[0.92rem] font-medium tabular-nums ${r.best ? 'text-accent' : ''}`}>{r.date}</div>
+            <div className="min-w-0">
+              <p className="text-[0.95rem]">
+                {r.what}
+                {r.best && (
+                  <span className="ml-2 inline-flex rounded-full bg-accent-soft px-2 py-0.5 align-middle text-[0.72rem] font-medium text-accent">
+                    Best
+                  </span>
+                )}
+              </p>
+              <p className="mt-0.5 max-w-[56ch] text-[0.86rem] leading-[1.5] text-muted">{r.note}</p>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
 
-      <p className="mt-3 text-[0.84rem] text-muted">
+      <p className="mt-5 max-w-[60ch] text-[0.88rem] leading-[1.55] text-muted">
         Give to poor and needy Muslims, not to people you already support.
       </p>
-    </section>
+    </Section>
   );
 }

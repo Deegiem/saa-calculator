@@ -4,6 +4,7 @@
 import { ROWS } from '@/lib/fiqh/constants';
 import { ruling } from '@/lib/fiqh/rulings';
 import { Stepper } from '@/components/ui/Stepper';
+import { Section } from '@/components/ui/Section';
 import type { RowId, SchoolId, SaState } from '@/lib/types';
 
 interface Props {
@@ -14,72 +15,55 @@ interface Props {
   onChangeIncludeOptional: (v: boolean) => void;
 }
 
-export function HouseholdRows({
-  school,
-  counts,
-  includeOptional,
-  onChangeCount,
-  onChangeIncludeOptional,
-}: Props) {
+export function HouseholdRows({ school, counts, includeOptional, onChangeCount, onChangeIncludeOptional }: Props) {
   return (
-    <section
-      aria-labelledby="h-house"
-      className="rounded-block border border-line bg-surface p-5 md:p-[22px]"
+    <Section
+      id="house"
+      title="Who is in your household?"
+      lead="You are counted already. Add the people you support. If your husband supports you, he pays for you, so use his household."
     >
-      <h2 id="h-house" className="text-[1.2rem] font-bold">
-        Who is in your household?
-      </h2>
-      <p className="mb-3.5 text-[0.92rem] text-muted">
-        You are counted already. Add the people you support. If you are a wife
-        whose husband supports you, he pays for you, so use his household.
-      </p>
-
-      <div>
+      <ul className="divide-y divide-line border-y border-line">
         {ROWS.map((row) => {
           const r = ruling(school, row.id);
           const isRequired = r.status === 'required';
           return (
-            <div
-              key={row.id}
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 border-t border-line py-3.5 first:border-t-0 sm:grid-cols-[minmax(0,1fr)_auto]"
-            >
-              <div className="font-semibold">{row.label}</div>
-              <Stepper
-                value={counts[row.id] ?? 0}
-                onChange={(n) => onChangeCount(row.id, n)}
-                label={row.label}
-              />
-              <div className="col-span-2 flex items-start gap-2 text-[0.84rem] text-muted">
+            <li key={row.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
+                <span className="font-medium">{row.label}</span>
                 <span
                   className={
-                    'mt-px inline-flex flex-none items-center rounded-full px-2.5 py-0.5 text-[0.75rem] font-semibold ' +
-                    (isRequired
-                      ? 'bg-accent-soft text-accent'
-                      : 'border border-line bg-bg text-muted')
+                    'inline-flex flex-none items-center rounded-full px-2 py-0.5 text-[0.72rem] font-medium ' +
+                    (isRequired ? 'bg-accent-soft text-accent' : 'border border-line text-muted')
                   }
                 >
                   {isRequired ? 'Required' : 'Optional'}
                 </span>
-                <span className="min-w-0">{r.note}</span>
               </div>
-            </div>
+              <div className="row-span-2 self-center">
+                <Stepper
+                  value={counts[row.id] ?? 0}
+                  onChange={(n) => onChangeCount(row.id, n)}
+                  label={row.label}
+                />
+              </div>
+              <p className="max-w-[56ch] text-[0.86rem] leading-[1.5] text-muted">{r.note}</p>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
-      <label className="mt-3 flex items-start gap-2.5 border-t border-line pt-3.5 text-[0.92rem]">
+      <label className="mt-5 flex min-h-11 cursor-pointer items-start gap-3 text-[0.92rem] leading-[1.5]">
         <input
           type="checkbox"
           checked={includeOptional}
           onChange={(e) => onChangeIncludeOptional(e.target.checked)}
-          className="mt-0.5 h-5 w-5 flex-none accent-accent"
+          className="mt-0.5 size-5 flex-none accent-accent"
         />
         <span>
-          Also pay for people who are optional under this ruling. They are
-          marked <strong>Optional</strong> above and left out of the total unless
-          you tick this.
+          <span className="font-medium">Also pay for the people marked Optional.</span>
+          <span className="block text-muted">They are left out of the total unless you tick this.</span>
         </span>
       </label>
-    </section>
+    </Section>
   );
 }
