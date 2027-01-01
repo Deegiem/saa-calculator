@@ -37,7 +37,7 @@ export function EnoughToggle({ enough, onChange }: Props) {
       {!enough && (
         <p
           role="status"
-          className="rounded-field font-extralight bg-mark-soft px-3.5 py-3 text-[0.92rem] text-mark-ink"
+          className="rounded-field font-medium tracking-tighter bg-mark-soft px-3.5 py-3 text-[0.92rem] text-mark-ink"
         >
           Based on this, Zakatul Fitr is not obligatory on you. The sums below
           show what it would be if you choose to give anyway. If you are unsure,
