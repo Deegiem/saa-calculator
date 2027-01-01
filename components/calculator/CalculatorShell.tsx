@@ -108,7 +108,7 @@ export function CalculatorShell({ eid }: Props) {
   return (
     <>
       <Header whenText={staticWhenText(state.eid) + (daysLeft !== null ? ` · ${daysLeft} days to go` : '')} />
-      <div className="mx-auto max-w-280 pb-28 lg:pb-12">
+      <div className="mx-auto max-w-11/12 pb-28 lg:pb-12">
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-12">
           {/* Inputs: one column. Each step is a Section, separated by a hairline. */}

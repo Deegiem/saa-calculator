@@ -17,7 +17,7 @@ export function Header({ whenText }: Props) {
         'bg-panel px-4 py-6 text-panel-ink md:py-8',
       ].join(' ')}
     >
-      <div className="mx-auto max-w-[1120px]">
+      <div className="mx-auto max-w-11/12">
         {/* Eyebrow */}
         <p className="mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-panel-num">
           Ramadan 1448 · 2027
